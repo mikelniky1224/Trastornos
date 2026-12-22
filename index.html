@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trastornos</title>
+<meta name="description" content="Tablas d100, d20 y d10 de trastornos para juegos de rol.">
+<meta name="theme-color" content="#1c4a51">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trastornos">
+<style>
+:root{color-scheme:light dark;--bg:#f6f5f2;--fg:#23262b;--mut:#5f6369;--line:#d6d3cb;--acc:#235c64;--on:#fff;--card:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#191b1e;--fg:#e6e4df;--mut:#a5a8ad;--line:#383b40;--acc:#7fc0c8;--on:#12191a;--card:#222529}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.45 system-ui,sans-serif}
+header{position:sticky;top:0;background:#1c4a51;color:#fff;padding:calc(12px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 12px max(14px,env(safe-area-inset-left))}
+.w{max-width:860px;margin:auto}label{display:block;font-size:.95rem;margin-bottom:6px}
+.r{display:flex;gap:8px}button,input{font:inherit;min-height:48px;border-radius:6px}
+#q{flex:1;font-size:1.5rem;padding:4px 12px;border:0;background:#fff;color:#1b1d20}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:8px 14px}
+header button{background:transparent;color:#fff;border-color:#8fb6bb}
+:focus-visible{outline:3px solid #e0a63a;outline-offset:2px}
+main{padding:14px max(14px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+h1{font-size:1.4rem;line-height:1.2;margin:6px 0 12px}h2{font-size:1.05rem;color:var(--acc);margin:18px 0 6px}
+#s{border:2px solid var(--acc);border-radius:6px;padding:10px 14px;margin:12px 0}#s p{margin:4px 0}
+ol{margin:0;padding-left:2.2em}#o ol li{padding:3px 6px}li::marker{color:var(--acc);font-weight:600}
+li.on{background:var(--acc);color:var(--on);border-radius:4px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}@media(max-width:640px){.g{grid-template-columns:1fr}}
+.i{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.i button{text-align:left;line-height:1.25}.i b{color:var(--acc);margin-right:8px}
+small{display:block;color:var(--mut);margin-top:28px;font-size:.85rem}
+</style></head><body>
+<header><div class="w"><label for="q" id="lb">Número del d100</label>
+<div class="r"><input id="q" type="text" inputmode="numeric" autocomplete="off" placeholder="1 a 100"><button id="x" aria-label="Borrar">Borrar</button><button id="t">Tirar</button></div></div></header>
+<main class="w"><div id="o" aria-live="polite"></div>
+<p><button id="m">Buscar por nombre</button></p>
+<small>Material de ficción: simplifica y dramatiza. No describe a las personas reales con estos diagnósticos.</small></main>
+<script id="d" type="text/plain">Ansiedad generalizada
+Preocupación por la salud del grupo;Miedo a quedarse sin provisiones;Anticipa una emboscada en cada esquina;Temor a tomar la decisión equivocada;Tensión muscular constante
+Insomnio antes de cada viaje;Irritabilidad por agotamiento;Necesidad de repasar el plan;Miedo a llegar tarde;Preocupación por un familiar lejano
+Náuseas ante la incertidumbre;Incapacidad de disfrutar la calma;Temor a haber olvidado algo;Miedo a decepcionar a todos;Catastrofismo ante ruidos leves
+Dificultad para concentrarse;Temblor de manos;Dudas sobre cada aliado;Angustia por el dinero;Miedo a que la suerte se acabe
+Revisa el equipo y pierde su turno;Exige repetir el plan desde el principio;Despierta a todos por un ruido insignificante;Camina en círculos sin poder detenerse;Cambia de decisión a último momento
+Hace guardia aunque no le toque;Pregunta sin parar si todo está bien;Se niega a avanzar sin una ruta de escape;Gasta recursos por si acaso;Se paraliza al tener que elegir
+
+Trastorno de pánico
+Ataque con palpitaciones;Sensación de asfixia;Convicción de estar muriendo;Miedo a enloquecer;Mareo y visión de túnel
+Hormigueo en las manos;Ataque nocturno;Ataque en plena multitud;Ataque durante el combate;Ataque sin causa visible
+Escalofríos y sudor;Dolor en el pecho;Miedo al próximo ataque;Ataque al recordar un lugar;Sensación de irrealidad
+Piernas que no responden;Ataque ante un olor concreto;Náuseas intensas;Pánico al sentirse observado;Ataque en cadena, uno tras otro
+Suelta lo que tiene en las manos;Huye hacia la salida más cercana;Cae de rodillas buscando aire;Se arranca la armadura o el abrigo;Se aferra al compañero más próximo
+Grita que se está muriendo;Se acurruca contra una pared;Empuja a quien intenta tocarle;Pide un médico a los gritos;Queda inmóvil hasta que pasa la crisis
+
+Agorafobia
+Miedo a las plazas abiertas;Temor a los mercados llenos;Pánico a alejarse de casa;Miedo a los puentes;Angustia en transportes colectivos
+Temor a hacer filas;Miedo a no poder escapar;Necesita ir acompañado;Vértigo ante el horizonte;Terror a los campos sin refugio
+Solo viaja de noche;Solo recorre rutas conocidas;Miedo a desmayarse en público;Pánico en teatros o templos;Temor al cielo abierto
+Vive en una sola habitación;Miedo a perder de vista la puerta;Angustia en alta mar;Evita ciudades desconocidas;Terror a quedar varado
+Se niega a cruzar el umbral;Avanza pegado a las paredes;Corre hacia el edificio más cercano;Se cubre la cabeza con una capa;Se toma del brazo de alguien y no lo suelta
+Vuelve sobre sus pasos sin avisar;Se esconde debajo de un carro o una mesa;Cierra los ojos y pide que le guíen;Propone un desvío mucho más largo;Se encierra y traba la puerta
+
+Ansiedad social
+Miedo a hablar en público;Temor a ser juzgado;Pánico a comer frente a otros;Miedo a la autoridad;Terror a ruborizarse
+Temor a que noten su temblor;Miedo a iniciar una charla;Angustia ante desconocidos;Pánico a ser el centro;Temor a hacer el ridículo
+Miedo a escribir si lo miran;Evita el contacto visual;Repasa cada conversación;Temor a las fiestas;Miedo a negociar
+Pánico ante alguien que le atrae;Tartamudeo bajo presión;Temor a reclamar lo suyo;Miedo a ofender;Angustia al ser presentado
+Se esconde detrás de un compañero;Responde con monosílabos y se retira;Acepta un mal trato para terminar la charla;Finge no haber escuchado;Inventa una excusa y se marcha
+Bebe algo para darse valor;Tartamudea y revela un dato de más;Mira al suelo y no contesta;Le pide a otro que hable en su lugar;Se disculpa una y otra vez
+
+Claustrofobia
+Miedo a los túneles;Pánico en ascensores;Terror a las celdas;Miedo a los armarios;Angustia con cascos cerrados
+Temor a ser enterrado vivo;Pánico en multitudes apretadas;Miedo a las puertas trabadas;Terror a los techos bajos;Angustia bajo mantas pesadas
+Pánico en bodegas de barco;Miedo a quedarse sin aire;Terror a las cadenas;Angustia en cuartos sin ventanas;Miedo a las alcantarillas
+Siente que las paredes se cierran;Pánico en vehículos cerrados;Terror a los derrumbes;Miedo a las criptas;Angustia con ropa ajustada
+Golpea la puerta con los puños;Retrocede y choca con quienes vienen detrás;Rompe una ventana para respirar;Se quita el casco o la máscara;Se niega a entrar y espera afuera
+Atropella a todos para salir;Rasca las paredes con las uñas;Respira agitado y delata su posición;Exige dejar la puerta abierta;Se queda trabado en mitad del paso
+
+Nictofobia (miedo a la oscuridad)
+Terror a apagar la luz;Miedo a lo que acecha en las sombras;Pánico en cuevas;Angustia en noches sin luna;Teme quedarse ciego
+Ve figuras en los rincones;Duerme solo con una vela;Miedo a los sótanos;Terror a los bosques nocturnos;Escucha pasos en la penumbra
+Teme a su propia sombra;Pánico cuando titila una lámpara;Miedo a los eclipses;Angustia al atardecer;Terror a cerrar los ojos
+Acumula velas y antorchas;Miedo a los espejos a oscuras;Cree que la oscuridad está viva;Terror a dormir en soledad;Pánico ante la niebla espesa
+Enciende una luz y delata al grupo;Ataca una sombra;Gasta todas las antorchas;Se pega a quien lleva la lámpara;Se niega a hacer la guardia nocturna
+Canta en voz alta para acompañarse;Prende fuego a algo para iluminar;Corre a ciegas y tropieza;Se queda despierto toda la noche;Se tapa por completo y no se mueve
+
+Acrofobia (miedo a las alturas)
+Vértigo en los acantilados;Pánico en escaleras altas;Miedo a los balcones;Terror a los puentes colgantes;Angustia en las torres
+Miedo a volar;Siente que el vacío lo llama;Temor a que caiga un compañero;Pánico al mirar abajo;Miedo a los árboles altos
+Terror a los tejados;Mareo ante un pozo;Angustia al montar animales grandes;Miedo a las cuerdas;Siente que el suelo se inclina
+Pánico al ver a otro trepar;Miedo a las ventanas altas;Sueños recurrentes de caídas;Terror a las pasarelas;Angustia en caminos de montaña
+Se tira al suelo y se aferra;Avanza gateando a paso de tortuga;Se queda abrazado a la baranda;Exige que lo aten con una soga;Se niega a subir y busca otro camino
+Cierra los ojos en el peor momento;Vomita por el mareo;Baja sin permiso de nadie;Agarra a otro y le hace perder el equilibrio;Deja caer un objeto importante
+
+Zoofobia (miedo a los animales)
+Arañas;Serpientes;Perros;Ratas;Aves
+Insectos voladores;Gatos;Caballos;Murciélagos;Sapos y ranas
+Lobos;Gusanos;Peces y seres marinos;Cucarachas;Escorpiones
+Toros y ganado;Monos;Animales muertos o disecados;Enjambres;Cualquier criatura con pelo
+Se sube a lo más alto que encuentra;Aplasta o golpea sin mirar qué era;Lanza el arma y falla;Grita y alerta a todos cerca;Se sacude la ropa con desesperación
+Usa a un compañero de escudo;Exige revisar cada rincón antes de dormir;Prende fuego al nido;Se queda petrificado frente al animal;Abandona el lugar corriendo
+
+Hemofobia (miedo a la sangre)
+Se marea al ver una herida;Miedo a su propia sangre;Pánico a las agujas;Terror a las cirugías;No soporta el olor metálico
+Teme a los vendajes sucios;Asco ante la carne cruda;Miedo a los médicos;Pánico a las amputaciones;Confunde el vino con sangre
+Se angustia con el color rojo;Terror a las hemorragias;Miedo a los campos de batalla;Sueña con ríos de sangre;Teme a las armas filosas
+Angustia ante un parto;Miedo a los mataderos;Pánico a las transfusiones;Terror a los rituales de sangre;Siente las heridas ajenas
+Se desmaya en el acto;Aparta la vista y deja la guardia abierta;Se lava las manos frenéticamente;Se niega a curar a un herido;Vomita junto al herido
+Cubre la sangre con lo que tenga;Sale de la sala tambaleándose;Suelta su arma manchada;Pide que alguien le mienta sobre su herida;Usa solo golpes para no hacer sangrar
+
+Misofobia (miedo a los gérmenes)
+Terror al contagio;No toca picaportes;Evita dar la mano;Miedo a la comida ajena;Asco a la suciedad visible
+Teme el agua sin hervir;Pánico a los enfermos;Miedo a los cadáveres;Angustia por la ropa usada;Rechaza camas de posada
+Se lava hasta irritarse la piel;Teme al aire viciado;Miedo a la saliva;Terror a las alcantarillas;Desconfía de los utensilios
+Teme contagiar a otros;Miedo a los hospitales;Asco al dinero;Angustia por el moho;Cree estar ya contaminado
+Detiene la marcha para lavarse;Tira comida en buen estado;Quema la ropa que se manchó;Se niega a tocar una pista clave;Se cubre la cara y las manos
+Insulta a alguien por estornudar;Gasta el agua potable en limpiarse;Duerme lejos del grupo;Abre puertas a patadas;Desinfecta a un compañero sin permiso
+
+Tanatofobia (miedo a la muerte)
+Miedo a morir durmiendo;Terror a los cementerios;Angustia ante los ancianos;Miedo al olvido;Terror al más allá
+Miedo a la nada;Cuenta los años que le quedan;Pánico en los funerales;Teme a los relojes;Miedo a una profecía de muerte
+Terror a los ataúdes;Angustia en cada cumpleaños;Miedo a morir en soledad;Teme morir sin dejar legado;Obsesión por la inmortalidad
+Miedo a los cadáveres;Ve presagios de muerte;Terror a perder a un ser querido;Angustia al oír campanas;Teme a los sanadores
+Se rinde para salvar la vida;Se queda atrás y deja ir a los demás;Redacta otra vez su testamento;Reza en voz alta a quien sea;Pregunta a un herido qué siente
+Paga una fortuna por un amuleto;Huye de un cadáver;Se niega a dormir;Promete cualquier cosa a su enemigo;Hace jurar al grupo que le recordará
+
+Pirofobia (miedo al fuego)
+Miedo a las antorchas;Terror a los incendios;Pánico al olor a humo;Miedo a quemarse;Angustia ante las fogatas
+Teme a las velas;Terror a los explosivos;Miedo a las cocinas;Pánico a la magia o armas de fuego;Revisa brasas apagadas
+Angustia ante las chimeneas;Miedo a las tormentas eléctricas;Sueña que arde su casa;Terror a los volcanes;Miedo a la ropa inflamable
+Pánico al oír crepitar;Teme a las forjas;Miedo al calor intenso;Se siente culpable de un incendio;Terror a ver quemaduras
+Apaga la única luz del grupo;Tira agua sobre la fogata;Huye en dirección contraria al humo;Come todo crudo o frío;Se revuelca aunque no esté ardiendo
+Duerme a la intemperie, lejos del fuego;Grita que hay un incendio;Le arranca la antorcha a otro;Se queda hipnotizado mirando la llama;Empapa su ropa por precaución
+
+Talasofobia (miedo al mar profundo)
+Miedo al agua oscura;Terror a lo que nada debajo;Pánico a los barcos;Miedo a ahogarse;Angustia al no ver la costa
+Terror a los naufragios;Miedo a las olas;Pánico a los lagos;Teme a las algas;Miedo a los remolinos
+Siente que algo le roza los pies;Terror a las criaturas gigantes;Miedo a los pozos profundos;Angustia por el sonido del mar;Pánico a bucear
+Miedo a los ríos crecidos;Sueña con el fondo marino;Terror a la lluvia intensa;Teme a los muelles;Miedo a los puertos de noche
+Se aferra al mástil y no ayuda;Se niega a embarcar;Hunde a quien intenta rescatarle;Dispara o golpea el agua;Se encierra en el camarote
+Ofrece pagar un viaje por tierra;Grita que vio algo moverse;Tira carga para aligerar el barco;Rema con desesperación hacia la orilla;Se ata a algo que flota
+
+Ansiedad por separación
+Miedo a perder a su pareja;Apego extremo a un compañero;Terror a dormir en soledad;Angustia cuando el grupo se divide;Teme que secuestren a los suyos
+Pesadillas de abandono;Dolor de estómago al despedirse;Apego a una mascota;Apego a un objeto heredado;Necesita noticias constantes
+Miedo a los viajes ajenos;Pánico si alguien se demora;Angustia al salir de su hogar;Teme olvidar un rostro;Se siente un niño perdido
+Apego a un mentor;Miedo a que lo reemplacen;Celos de nuevas amistades;Terror a las puertas que se cierran;Imagina accidentes ajenos
+Sigue a su compañero a escondidas;Suplica que no se vayan;Abandona su puesto para buscar a alguien;Finge estar enfermo para retener a otro;Bloquea la puerta
+Grita el nombre del ausente;Manda mensajes una y otra vez;Llora aferrado a una prenda;Se ofrece a ir en lugar del otro;Sabotea la partida
+
+Mutismo selectivo
+No habla con extraños;Solo habla con una persona;Enmudece ante la autoridad;Calla bajo amenaza;Pierde la voz en las ciudades
+Solo susurra;Solo se expresa por escrito;Calla al oír gritos;Enmudece frente a su familia;No habla en espacios cerrados
+Solo habla con animales;Calla cuando es de noche;Enmudece al ser tocado;No puede pronunciar un nombre;Calla ante uniformados
+Solo canta, no habla;Enmudece si hay público;Calla después de un combate;No puede pedir ayuda;Solo habla a oscuras
+Señala con el dedo sin explicar;Escribe la respuesta en el suelo;Se tapa la boca con las manos;Tira de la ropa de un compañero;Asiente aunque no esté de acuerdo
+Ve el peligro y no logra avisar;Golpea la mesa para llamar la atención;Se retira de la sala;Le susurra al oído a su persona de confianza;Rompe algo de pura frustración
+
+Hipocondría (ansiedad por la enfermedad)
+Cree tener una peste;Teme un veneno lento;Escucha su propio corazón;Revisa sus lunares;Cree tener un parásito
+Teme quedarse ciego;Interpreta cada tos como fatal;Colecciona remedios;Copia síntomas ajenos;Desconfía de todo diagnóstico
+Teme una maldición física;Se toma el pulso sin parar;Miedo a heredar un mal;Teme la gangrena;Cree que le fallan los pulmones
+Lee tratados médicos;Evita todo esfuerzo;Teme un tumor;Cree perder la memoria;Miedo a la rabia
+Consume una cura que no necesita;Exige que le revisen de inmediato;Anuncia que le quedan días de vida;Interrumpe el plan para tomarse el pulso;Se venda una zona sana
+Interroga a un médico durante horas;Prueba un remedio dudoso;Se declara incapaz de pelear;Se aísla en cuarentena;Acusa a alguien de haberle contagiado
+
+Trastorno obsesivo-compulsivo (TOC)
+Orden y simetría;Limpieza ritual;Comprobar cerraduras;Contar pasos;Números prohibidos
+Repetir frases en silencio;Miedo a dañar a alguien;Pensamientos blasfemos;Tocar objetos tres veces;Alinear las armas
+No pisar las líneas;Releer cada texto;Pensamientos intrusivos violentos;Rehacer nudos;Vestirse en un orden fijo
+Pedir confirmación constante;Culpa por un mal pensamiento;Rituales antes de dormir;Colores de mala suerte;Entrar y salir varias veces
+Vuelve atrás a comprobar la puerta;Reinicia su ritual desde cero;Ordena los objetos de la escena del crimen;Cuenta en voz alta en pleno sigilo;No actúa hasta tocar tres veces la madera
+Corrige la posición del arma de otro;Confiesa un crimen que solo imaginó;Limpia una prueba importante;Se niega a ser el número trece;Obliga a todos a cumplir el ritual
+
+Trastorno de acumulación
+Guarda papeles viejos;Junta huesos;Acumula comida podrida;Colecciona llaves sin puerta;Guarda ropa de muertos
+Junta armas rotas;Acumula animales;Guarda frascos vacíos;Colecciona cartas ajenas;Junta piedras del camino
+Siente que los objetos sufren;Teme necesitarlo algún día;Guarda restos de cada batalla;Acumula libros que no lee;Junta chatarra
+Llena los pasillos de su casa;Guarda pelo y uñas;Colecciona muñecos;Junta botones y monedas falsas;Esconde provisiones
+Se agacha a recoger basura en plena huida;Se niega a soltar peso;Revisa cada cadáver y cajón;Pelea por un objeto sin valor;Esconde algo en la mochila de otro
+Vuelve por algo que dejó atrás;Compra lo que nadie quiere;Llora cuando algo se rompe;Hace ruido con todo lo que carga;Encuentra justo el objeto que hacía falta
+
+Dismorfia corporal
+Odia su nariz;Cree tener el rostro deforme;Se ve demasiado débil;Obsesión con una cicatriz;Cree que su piel se pudre
+Odia sus manos;Se ve monstruoso;Obsesión con el pelo;Cree que un ojo es más grande;Odia su voz
+Se compara con todos;Evita los espejos;Busca los espejos sin parar;Se cubre con máscaras;Usa ropa muy holgada
+Cree que todos se burlan;Se maquilla en exceso;Busca cirugías;Odia su sombra o silueta;Cree haber cambiado de cara
+Rompe el espejo;Se cubre la cara y se niega a mostrarla;Pregunta a todos cómo se ve;Gasta el dinero en cosméticos;Se demora horas en salir
+Acusa a un desconocido de reírse;Rechaza ser retratado;Pelea a cara tapada;Se compara en voz alta con un rival;Abandona una reunión importante
+
+Tricotilomanía
+Se arranca el cabello;Se arranca las cejas;Se arranca las pestañas;Se arranca la barba;Se arranca el vello de los brazos
+Lo hace dormido;Lo hace al leer;Lo hace bajo presión;Lo hace por aburrimiento;Busca el pelo distinto
+Enrosca mechones sin notarlo;Juega con el pelo arrancado;Oculta las zonas calvas;Usa sombreros o pelucas;Siente alivio y luego culpa
+Arranca pelo a sus mascotas;Arranca hilos de la ropa;Arranca pelo a sus muñecos;Lo hace en las guardias;Lo hace al mentir
+Se arranca un mechón frente a todos;Deja un rastro de pelos;Se pierde lo que decía el informante;Se ata las manos con vendas;Se pone un sombrero y no se lo quita
+Se encierra a solas unos minutos;Tira del pelo de otra persona sin querer;Deshilacha una prenda valiosa;Delata su mentira con el gesto;Pide que le sujeten las manos
+
+Trastorno de excoriación
+Se rasca los brazos;Se pellizca la cara;Se arranca costras;Se muerde las uñas;Se muerde los labios
+Lo hace dormido;Lo hace al pensar;Lo hace cuando miente;Lo hace al recibir órdenes;Lo hace por vergüenza
+Busca imperfecciones en la piel;Se rasca un tatuaje;Se rasca una cicatriz vieja;Siente picor donde no hay nada;Usa guantes para frenarse
+Oculta las marcas con vendas;Se rasca hasta calmarse;Se rasca al oír insectos;Lo hace en las esperas largas;Raspa superficies con las uñas
+Mancha de sangre un documento;Reabre una herida ya curada;Se pone guantes y pierde destreza;Pide un ungüento de inmediato;Se esconde para que no lo vean
+Deja un rastro que se puede seguir;Raspa la pared y descubre algo;Se suelta el vendaje;Se distrae y no oye el peligro;Le agarra la mano a otro para frenarse
+
+Trastorno de estrés postraumático
+Recuerdos de una batalla;Recuerdos de un incendio;Recuerdos de un cautiverio;Recuerdos de un accidente;Recuerdos de una traición
+Se sobresalta con ruidos fuertes;Pesadillas repetidas;Revive todo por un olor;Evita un lugar concreto;Hipervigilancia constante
+Culpa por lo que hizo;Se siente anestesiado;Estallidos de ira;Lagunas sobre lo ocurrido;Desconfianza de los uniformes
+Se sienta siempre de cara a la puerta;Revive todo por una canción;Rechaza el contacto físico;Duerme con un arma;Siente que no tiene futuro
+Se tira cuerpo a tierra;Confunde a un aliado con el enemigo;Queda congelado reviviendo la escena;Da órdenes a compañeros que ya murieron;Ataca a quien le toca por la espalda
+Se niega a entrar al lugar;Pide cubrirse de un peligro inexistente;Se despierta gritando y alerta a todos;Se va sin decir una palabra;Detecta antes que nadie una amenaza real
+
+Trauma complejo
+Infancia bajo maltrato;Años de esclavitud;Crianza en una secta;Guerra interminable;Vida en prisión
+Se siente roto por dentro;Vergüenza permanente;Teme toda figura de poder;Obedece por reflejo;No reconoce sus emociones
+Desconfía de la amabilidad;Repite vínculos dañinos;Se desconecta ante los gritos;Se cree culpable de todo;Miedo a ser abandonado
+Idealiza a su captor;No sabe pedir ayuda;Come como si fuera la última vez;Esconde comida;Se siente siempre en peligro
+Pide perdón por algo que no hizo;Obedece la orden de un enemigo;Rechaza un gesto amable con furia;Se encoge ante una mano levantada;Ataca a quien humilla a otro
+Se escapa durante la noche;Oculta que está herido;Se queda en blanco en plena discusión;Se pone delante para proteger a un débil;Revela de golpe un secreto del pasado
+
+Trastorno de estrés agudo
+Tras ver morir a alguien;Tras una explosión;Tras un ataque reciente;Tras un derrumbe;Tras un naufragio
+Aturdimiento total;Siente que fue un sueño;No recuerda su nombre;No siente el dolor;Zumbido en los oídos
+Repite la misma frase;Mirada perdida;Temblor incontrolable;Llanto sin control;Risa fuera de lugar
+Busca a alguien que ya no está;No reconoce el lugar;Hiperactividad sin sentido;Frío intenso;Miedo a que se repita
+Camina hacia el peligro sin darse cuenta;Se sienta en medio del combate;Recoge objetos inútiles de entre los restos;Llama a los gritos a un caído;Se ríe y luego rompe en llanto
+Sigue a la primera persona que ve;Sigue peleando con una herida grave;Repite la misma pregunta;Se abraza a un desconocido;No suelta lo que tiene en la mano
+
+Trastorno de adaptación
+Tras mudarse de tierra;Tras perder su cargo;Tras una ruptura;Tras quedar en la ruina;Tras un ascenso inesperado
+Tras una herida permanente;Tras el nacimiento de un hijo;Tras dejar el ejército;Tras un exilio;Tras salir de prisión
+Extraña su comida y su lengua;Rechaza las costumbres nuevas;Se aísla del grupo;Rebeldía repentina;Llanto fácil
+No duerme en camas nuevas;Idealiza el pasado;Descuida sus tareas;Se siente un impostor;Ansiedad por el mañana
+Intenta volver a su antigua vida;Desobedece una regla local;Discute por una costumbre;Se queda en cama y falta a la cita;Escribe una carta que no envía
+Compara todo con lo de antes;Gasta lo que tiene en un recuerdo;Renuncia de repente;Cuenta su historia a un desconocido;Se pierde por seguir la ruta de siempre
+
+Duelo prolongado
+Por su pareja;Por un hijo;Por un hermano de armas;Por sus padres;Por un animal compañero
+Pone un plato para el ausente;Habla con el fallecido;Usa su ropa;Se niega a decir que murió;Conserva su cuarto intacto
+Siente su presencia;Rabia contra los culpables;Culpa por no haberlo salvado;Evita pronunciar su nombre;Lo busca entre la gente
+Visita la tumba a diario;Quiere reencontrarlo por cualquier medio;Siente que traiciona si es feliz;Revive el último día;No puede llorar
+Abraza a alguien que se le parece;Pide consejo en voz alta al ausente;Se lanza a vengarse sin plan;Se niega a dejar atrás un objeto;Se detiene a encender una vela
+Llama a otro por el nombre del muerto;Paga a un médium o nigromante;Rompe en llanto en plena misión;Golpea a quien habla mal del difunto;Cumple una promesa pendiente cueste lo que cueste
+
+Síndrome del superviviente
+Único que salió vivo de una masacre;Huyó y los demás murieron;Alguien se sacrificó por él;Sobrevivió a una plaga;Sobrevivió por azar
+Cree que no merece vivir bien;Repasa la lista de los nombres;Rechaza los honores;Se cree una maldición para los demás;Busca una muerte con sentido
+Sueña con los caídos;Oye reproches imaginarios;Cuida en exceso al grupo;Evita a las familias de los muertos;Se niega a liderar
+Toma siempre el puesto de riesgo;Carga objetos de cada caído;No acepta regalos;Se siente vacío al celebrar;Cree tener una deuda impagable
+Se interpone ante un golpe ajeno;Se niega a retirarse;Da su ración a otro;Rechaza ser curado antes que los demás;Pide perdón ante una tumba
+Asume una culpa que no es suya;Regala su recompensa;Vuelve por alguien aunque sea imposible;Rechaza el mando en el peor momento;Se marcha para no traer desgracia
+
+Depresión mayor
+Tristeza profunda;Pérdida de todo interés;Cansancio aplastante;Sentimiento de inutilidad;Culpa excesiva
+Duerme todo el día;No logra dormir;Perdió el apetito;Come sin hambre;Pensamiento lento
+Indecisión total;Descuido personal;Aislamiento;Irritabilidad;Llanto sin motivo
+Vacío sin tristeza;Peor por las mañanas;Dolor físico sin causa;Pérdida de la fe;Desesperanza ante el futuro
+Se queda sentado mientras los demás actúan;No se defiende con ganas;Entrega sus pertenencias más queridas;Dice que sigan sin él;Llora en silencio
+Deja caer el arma y suspira;Contesta «da igual» a una decisión clave;Se aparta a solas;Acepta la ayuda de un compañero;Reúne fuerzas y cumple una sola tarea
+
+Distimia (depresión persistente)
+Melancolía de toda la vida;Pesimismo crónico;Cansancio constante;Baja autoestima;Humor ácido
+No recuerda haber sido feliz;Se queja por hábito;Desconfía de las buenas noticias;Sonríe por compromiso;Se conforma con poco
+Se aburre de todo;Se cree una carga;Autocrítica feroz;Nostalgia permanente;Le cuesta empezar cualquier cosa
+Rechaza los elogios;Espera siempre el fracaso;Prefiere los días grises;Vive en automático;Evita ilusionarse
+Desanima al grupo con un comentario;Rechaza una oportunidad;Hace lo mínimo indispensable;Se burla de su propio esfuerzo;Se retira temprano de la celebración
+Predice el fracaso y acierta;Cede su turno;Deja un trabajo a medias;Suspira y aun así acompaña;Arruina un momento alegre
+
+Trastorno bipolar tipo I
+Euforia desbordante;Depresión tras la euforia;Episodio mixto;Ciclos rápidos;Manía con delirios
+Grandeza;Gastos descontrolados;No necesita dormir;Habla sin freno;Proyectos imposibles
+Irritabilidad explosiva;Seducción impulsiva;Religiosidad repentina;Caída brusca del ánimo;Culpa por lo hecho en la euforia
+Creatividad febril;Temeridad;Abandona su tratamiento;Ideas que vuelan;Periodo de calma frágil
+Carga contra el enemigo sin esperar;Regala el dinero del grupo;Propone un plan grandioso e imposible;Pasa de la risa al llanto;No duerme y trabaja toda la noche
+Firma un trato absurdo;Se proclama líder;Se derrumba y no se levanta;Insulta a un aliado poderoso;Resuelve un problema con una idea brillante
+
+Trastorno bipolar tipo II
+Entusiasmo contagioso;Depresión larga;Mejoría repentina;Energía inusual;Locuacidad
+Exceso de confianza;Sensibilidad extrema;Duerme muy poco;Duerme demasiado;Muchos proyectos a la vez
+Cambios según la estación;Irritabilidad leve;Gastos pequeños y constantes;Autorreproche;Se enamora de golpe
+Agudeza mental;Impaciencia;Aislamiento repentino;Hiperproductividad;Vacío después del éxito
+Se ofrece para tres tareas a la vez;Cancela todo a último momento;Convence al grupo con su entusiasmo;Interrumpe a todos;Se encierra sin dar explicaciones
+Compra algo innecesario;Empieza una obra y la abandona;Apuesta por su propia habilidad;Se disculpa por su versión de ayer;Trabaja el doble y se agota
+
+Ciclotimia
+Alegre por la mañana, triste de noche;Cambia de opinión a diario;Entusiasmo breve;Desánimo breve;Sociable y luego huraño
+Generoso y luego tacaño;Confiado y luego inseguro;Activo y luego apático;Humor imprevisible;Amores fugaces
+Cambios de oficio;Mudanzas frecuentes;Promesas que no sostiene;Ofensas repentinas;Inspiración intermitente
+Sueño irregular;Apetito variable;Reacción desmedida a la música;Sensible al clima;Se arrepiente enseguida
+Cambia de bando en una votación;Rompe una promesa reciente;Abraza a quien insultó hace una hora;Se va de la reunión de golpe;Contagia su alegría al grupo
+Se ofende por una broma;Deja la tarea por la mitad;Regala algo y luego lo reclama;Cambia el rumbo del viaje;Se pone a cantar o a llorar
+
+Episodio maníaco
+Se cree invencible;Se cree elegido;Verborrea;Fuga de ideas;Días sin dormir
+Derroche;Hiperactividad;Desinhibición;Agresividad;Risa constante
+Ve señales en todo;Apuesta todo;Escribe sin parar;Reorganiza todo;Se viste de forma extravagante
+Desafía a la autoridad;Sobreestima su fuerza;Se distrae con cualquier cosa;Hace mil amigos;Predica en la calle
+Salta desde donde no debería;Reta a duelo al más fuerte;Da un discurso en plena calle;Reparte su dinero;Se mete solo en territorio enemigo
+Habla tanto que revela el plan;Rompe un protocolo ante la nobleza;Empieza a construir algo a medianoche;Se quita la armadura porque no la necesita;Logra una hazaña por pura temeridad
+
+Depresión psicótica
+Voces que lo acusan;Cree estar condenado;Cree haber causado una catástrofe;Cree estar en la ruina;Cree que se pudre
+Ve a los muertos;Delirio de castigo;Cree que lo juzgan en secreto;Siente olor a descomposición;Cree no merecer comida
+Se confiesa culpable de todo;Cree que su familia murió;Oye campanas fúnebres;Cree que el mundo terminó;Inmovilidad
+Ve manchas en sus manos;Oye llantos;Cree traer mala suerte;Teme contaminar a otros;Cree que su alma se perdió
+Se entrega por un crimen ajeno;Se arrodilla a pedir castigo;Discute con una voz invisible;Aparta a todos por su bien;Se niega a comer
+Se lava una mancha que no existe;Advierte del fin a los presentes;Se queda inmóvil mirando la pared;Regala todo lo que tiene;Acepta que un compañero le guíe
+
+Depresión estacional
+Apatía invernal;Sueño excesivo;Antojo de dulces;Tristeza al caer el sol;Pesadez en el cuerpo
+Rechazo a salir;Mejora con el sol;Tristeza en verano;Insomnio estival;Melancolía otoñal
+Irritabilidad con el calor;Angustia por la lluvia;Aislamiento en las fiestas;Lentitud mental;Pérdida de iniciativa
+Se deprime bajo tierra;Odia la nieve;Necesita luz intensa;Cuenta los días hasta la primavera;Cambia con la luna
+Se niega a salir del abrigo;Se queda dormido en la guardia;Busca una ventana y no se mueve;Consume las reservas de comida;Propone esperar a que cambie el clima
+Enciende todas las luces;Llega tarde por no levantarse;Se detiene a tomar el sol;Contesta de mala manera;Pide viajar hacia tierras cálidas
+
+Depresión posparto
+Llanto sin causa;No siente vínculo con el bebé;Temor a dañarlo;Culpa por no ser feliz;Agotamiento extremo
+Miedo a quedarse a solas con él;Vigila su respiración;Se siente mala madre o padre;Irritabilidad con la pareja;Insomnio
+Extraña su vida anterior;Teme que se lo quiten;Rechaza las visitas;Cree que el bebé la rechaza;Pérdida del apetito
+Confusión y olvidos;Ansiedad por la salud del bebé;Siente que actúa un papel;Vergüenza de contarlo;Aislamiento
+Le entrega el bebé a otra persona y sale;Llora junto a la cuna;Despierta a todos para revisar al bebé;Rechaza a gritos un consejo;Pide ayuda por primera vez
+Se queda mirando al vacío;Impide que alguien lo toque;Olvida una tarea importante;Se duerme sentada en cualquier lugar;Confiesa lo que siente a un extraño
+
+Esquizofrenia
+Voces que comentan sus actos;Voces que dan órdenes;Pensamiento desorganizado;Habla incoherente;Delirio de persecución
+Cree que le roban ideas;Cree que le insertan ideas;Cree que transmite sus pensamientos;Aplanamiento emocional;Aislamiento extremo
+Ve figuras;Siente que lo tocan;Inventa palabras;Risa inmotivada;Descuido personal
+Cree que un aparato lo controla;Ve significados ocultos;Huele cosas que no están;Pierde la motivación;Conducta impredecible
+Responde a una voz que nadie más oye;Se tapa los oídos y se agacha;Se niega a comer por miedo a un veneno;Explica una conspiración sin sentido aparente;Se queda quieto escuchando
+Escribe símbolos en la pared;Pregunta a un amigo si eso es real;Se aparta de todos;Destruye un aparato que le vigila;Dice algo inconexo que resulta ser útil
+
+Trastorno esquizoafectivo
+Voces durante la tristeza;Voces durante la euforia;Delirio de grandeza con insomnio;Delirio de culpa;Ánimo cambiante con visiones
+Se cree un profeta;Se cree perseguido y sin valor;Habla acelerada e inconexa;Apatía con voces;Llanto por algo que solo él ve
+Energía con paranoia;Escucha música inexistente;Ve luces y auras;Desconfía y se aísla;Se cree inmortal
+Cree hablar con un dios;Alterna fe y desesperación;Pierde la noción del tiempo;Siente que lo miran;Periodo de lucidez
+Anuncia una revelación a gritos;Baila con una música que nadie oye;Llora por una visión;Acusa a un compañero de espiarle;Se arroja al combate por orden divina
+Se esconde de unos ojos invisibles;Le pide a alguien que se quede cerca;Entrega un mensaje a un desconocido;Se niega a hablar por el resto de la escena;Aprovecha un momento lúcido para avisar del peligro
+
+Trastorno psicótico breve
+Tras un gran susto;Tras una muerte;Tras días sin dormir;Tras una derrota;Tras un viaje agotador
+Voces repentinas;Visión terrorífica;Confusión total;Habla sin sentido;Delirio repentino
+No reconoce a sus amigos;Se cree en otra época;Se cree otra persona;Agitación extrema;Parálisis y silencio
+Risa y llanto mezclados;Cree estar en un sueño;Ve arder el entorno;Oye a su familia llamarle;No lo recuerda después
+Ataca muebles como si fueran monstruos;Sale corriendo sin rumbo;Llama a un aliado por otro nombre;Se quita las botas y camina en círculos;Habla en un idioma inventado
+Se esconde en un armario;Defiende a alguien que no existe;Exige saber en qué año están;Cae dormido de agotamiento;Vuelve en sí sin recordar nada
+
+Delirio persecutorio
+Perseguido por el gobierno;Perseguido por un gremio secreto;Cree que lo envenenan;Cree que lo espían;Cree que el grupo lo traiciona
+Ve al mismo hombre en todas partes;Cree que leen su correo;Cree que hay micrófonos;Desconfía de los animales;Cree que lo siguen de noche
+Cree que quieren robarle el alma;Cree que su familia es cómplice;Ve códigos en los carteles;Cree que lo drogan;Cree que le tienden una trampa
+Cree que lo reemplazarán;Teme a los médicos;Teme a los niños que lo miran;Cree que lo marcaron;Cree que todo es un juicio secreto
+Hace que otro pruebe su comida;Desmonta la habitación buscando espías;Interroga a un inocente;Cambia de ruta sin avisar;Da un nombre falso
+Quema mensajes importantes;Pone trampas en la puerta;Sigue a quien cree que le sigue;Saca el arma ante un saludo;Descubre por casualidad a un espía real
+
+Delirio de grandeza
+Se cree rey;Se cree un dios;Se cree inmortal;Se cree un genio incomprendido;Se cree heredero perdido
+Se cree un gran general;Se cree un mesías;Se cree dueño del lugar;Se cree inventor de todo;Se cree famoso
+Cree tener poderes;Cree controlar el clima;Cree hablar con reyes;Cree poseer una fortuna;Cree conocer el futuro
+Cree que todos lo aman;Cree ser una figura histórica;Cree tener una misión sagrada;Cree poder curar;Cree que el mundo depende de él
+Ordena a un guardia que se arrodille;Intenta detener un ataque con la mano;Promete tierras que no tiene;Se sienta en el trono ajeno;Intenta curar por imposición de manos
+Se niega a pagar;Se presenta con un título falso;Avanza sin protección;Dicta una ley a los presentes;Convence a alguien de que es cierto
+
+Delirio celotípico (síndrome de Otelo)
+Cree que su pareja lo engaña;Sospecha de su mejor amigo;Sospecha del líder;Ve pruebas en la ropa;Interpreta cada mirada
+Revisa sus pertenencias;La sigue en secreto;Teme que el hijo no sea suyo;Sospecha de un muerto;Desconfía de cada retraso
+Busca olores extraños;Interroga a los vecinos;Sueña con la traición;Sospecha de quien es amable;Anota horarios
+Prohíbe las visitas;Cree que todos lo saben;Sospecha de varios a la vez;Exige juramentos;Imagina mensajes secretos
+Acusa a un compañero frente a todos;Revisa una mochila ajena;Reta a duelo a un supuesto rival;Abandona la misión para volver a casa;Interrumpe una charla privada
+Exige un juramento en el acto;Rompe una carta sin leerla entera;Se esconde a escuchar tras la puerta;Paga a alguien para que espíe;Pide perdón y al rato vuelve a acusar
+
+Erotomanía (síndrome de Clérambault)
+Cree que la nobleza lo ama;Cree que un enemigo lo ama;Cree que un artista le canta a él;Cree que su médico lo ama;Cree que un sacerdote lo ama
+Ve señales en los gestos;Cree que el rechazo es una prueba;Escribe cartas a diario;Colecciona objetos de esa persona;Cree estar comprometido
+Culpa a un tercero de separarlos;Cree recibir mensajes en sueños;Cree que lo ama una estatua o retrato;Ama a alguien que nunca vio;Interpreta las flores
+Cree que lo protegen en secreto;Ama a un fantasma;Cree que esperan su propuesta;Se viste para un encuentro que no existe;Cree que todos lo ocultan
+Declara su amor en plena audiencia;Se niega a pelear contra esa persona;Entrega un regalo valioso;Se cuela en una fiesta para verle;Anuncia una boda inexistente
+Agrede a un supuesto rival;Revela el plan a quien cree que le ama;Canta bajo una ventana;Se interpone para protegerle;Lee un rechazo como un sí y se va feliz
+
+Delirio parasitario (síndrome de Ekbom)
+Insectos bajo la piel;Gusanos en el estómago;Arañas en el pelo;Larvas en una herida;Hormigas en las sábanas
+Algo en el oído;Algo detrás de los ojos;Huevos en los dientes;Parásitos en la comida;Hongos en los pulmones
+Guarda muestras en frascos;Cree que contagia al resto;Siente que lo caminan de noche;Cree que le hablan;Cree que lo controlan
+Limpia su cuarto sin parar;Quema su ropa;Consulta a mil curanderos;Se aplica remedios caseros;Sospecha de quien lo infestó
+Se sacude y se quita la ropa;Muestra un frasco vacío como prueba;Se frota la piel con lo que encuentra;Quema la manta de alguien;Exige que un médico mire en su oído
+Tira la comida del grupo;Se zambulle en agua helada;Se niega a compartir la tienda;Grita que se están moviendo;Revisa la cabeza de un compañero
+
+Síndrome de Cotard
+Cree estar muerto;Cree no tener órganos;Cree no tener sangre;Cree que se pudre;Cree que es un fantasma
+Cree que el mundo no existe;Cree ser inmortal por estar muerto;Cree que no tiene corazón;Cree que perdió el alma;Cree que está en el infierno
+Dice que no necesita comer;Cree que nadie lo ve;Siente olor a tumba;Cree que su nombre no existe;Se siente hueco
+Prefiere los cementerios;Cree que su reflejo es un cadáver;Cree que ya lo enterraron;Cree que todos están muertos;Cree que el tiempo se detuvo
+Se acuesta en una tumba abierta;Se niega a comer;Pide que le hagan un funeral;Camina tranquilo entre las flechas;No reacciona al dolor
+Se presenta como un difunto;Pregunta a un sacerdote por qué sigue aquí;Se queda inmóvil como un cadáver;Asusta a un enemigo con su calma;Se toma el pulso y dice que no hay nada
+
+Síndrome de Capgras
+Su pareja es una impostora;Su madre es una copia;El líder fue reemplazado;Su perro no es su perro;Su hijo es otro niño
+Todo el grupo son dobles;Su casa es una réplica;Su propio reflejo es otro;El médico es un actor;El rey es un doble
+Su arma fue cambiada;El doble quiere matarlo;Solo reconoce la voz;Solo confía a oscuras;Busca costuras o máscaras
+Cree que el original está preso;Hace preguntas trampa;El doble llegó de noche;Todo un pueblo son copias;Cree ser él mismo la copia
+Le tira de la cara a un aliado;Exige una contraseña secreta;Encierra al supuesto impostor;Parte a rescatar al original;Se niega a obedecer al falso líder
+Hace una pregunta que solo el verdadero sabría;Denuncia a su compañero ante la guardia;Finge no darse cuenta y vigila;Hiere levemente al otro para ver si sangra;Cierra los ojos y reconoce su voz
+
+Síndrome de Frégoli
+Un enemigo se disfraza de todos;Su ex lo sigue con otras caras;Un muerto usa otros cuerpos;Un actor lo persigue;Un espía cambia de rostro
+El tabernero es su padre;Cada guardia es la misma persona;Los niños son un solo ser;Un demonio salta de cuerpo en cuerpo;Su maestro lo prueba disfrazado
+Reconoce sus gestos en todos;Reconoce su voz en extraños;Reconoce sus ojos en animales;Un hermano perdido se oculta;Un dios lo visita disfrazado
+El asesino está en todos lados;El amor de su vida se esconde;El perseguidor se burla de él;Un solo actor hace todos los papeles;Cree que ahora se disfrazó de él
+Le grita a un desconocido que ya le reconoció;Intenta arrancar una máscara inexistente;Abraza a un extraño;Llama a todos por el mismo nombre;Responde a un mercader como a su enemigo
+Huye de una multitud de caras iguales;Exige al otro que se quite el disfraz;Pide disculpas a la persona equivocada;Persigue a alguien por la calle;Descubre a un infiltrado de verdad
+
+Trastorno psicótico compartido (folie à deux)
+Comparte el delirio de su pareja;Comparte el delirio de un hermano;Comparte la fe de un líder;Todo el grupo ve lo mismo;Comparte un enemigo imaginario
+Comparte un amigo imaginario;Creen ser invencibles juntos;Creen que el mundo acabó;Creen ser perseguidos;Creen en un tesoro inexistente
+Hablan un idioma propio;Se aíslan juntos;Uno manda y el otro cree;Duda cuando está solo;Completan las frases del otro
+Comparten sueños;Comparten rituales;Comparten síntomas;Creen ser una sola persona;Reclutan a un tercero
+Repite palabra por palabra lo que dice el otro;Ataca a quien duda de la historia;Se niega a que los separen;Convence a un tercero;Hace el ritual al mismo tiempo que el otro
+Duda por un segundo y pide ayuda;Miente para sostener el delirio;Sigue al otro hacia el peligro;Dibuja lo que ambos vieron;Culpa al otro cuando todo falla
+
+Catatonía
+Inmovilidad total;Postura rígida;Mutismo;Mirada fija;Deja que le muevan como a un muñeco
+Repite palabras ajenas;Imita movimientos;Resistencia a moverse;Agitación sin propósito;Muecas
+Movimientos repetidos;Obediencia automática;Mantiene un brazo en alto;No parpadea;No responde al dolor
+No come ni bebe;Se balancea;Camina de forma extraña;Se congela a mitad de una frase;Despierta de golpe
+Se congela en pleno movimiento;Repite la última palabra que oyó;Copia los gestos del enemigo;Queda en la posición en que lo dejan;Se resiste a ser cargado
+Bloquea el paso como una estatua;Corre sin sentido unos segundos;No revela nada aunque lo interroguen;Pasa por muerto y se salva;Reacciona de golpe con un grito
+
+Delirio de referencia
+Los carteles le hablan;Las canciones cuentan su vida;Las aves le avisan;Las risas son por él;Los libros lo mencionan
+Las nubes le muestran el camino;Los números lo guían;Las estrellas forman su nombre;Un actor le habla a él;Las campanas suenan por él
+Los colores son señales;Las cartas perdidas son suyas;Los tosidos son un código;Los titulares son amenazas;Los sueños ajenos hablan de él
+Las sombras lo señalan;El fuego le responde;Los dados le contestan;Los perros ladran su nombre;Un desconocido le transmite órdenes
+Sigue a un pájaro fuera del camino;Interrumpe una obra para responder;Anota todos los números que ve;Encara a alguien que se reía;Cambia el plan por una señal en el cielo
+Arranca un cartel y lo guarda;Contesta a una canción;Obedece a una frase oída al pasar;Explica el código a los demás;Encuentra una pista verdadera por azar
+
+Trastorno de identidad disociativo
+Un niño asustado;Un protector agresivo;Un anciano sabio;Alguien de otro género;Un perseguidor interno
+Un seductor;Un ladrón;Alguien sin emociones;Alguien que habla otro idioma;Alguien que recuerda el trauma
+Alguien que no sabe pelear;Un líder nato;Un animal;Alguien que se cree muerto;Alguien con otro oficio
+Dos identidades a la vez;Una identidad nueva;Una que odia al grupo;Una que niega a las demás;Una que solo sale de noche
+Cambia de voz y no reconoce a nadie;Discute consigo mismo en voz alta;Se esconde como un niño;Se vuelve feroz para protegerse;Pregunta cómo llegó hasta aquí
+Encuentra en su bolsa algo que no recuerda;Se deja una nota para su otra identidad;Niega lo que acaba de hacer;Muestra una habilidad inesperada;Revela un secreto que él no sabía
+
+Amnesia disociativa
+Olvidó una noche;Olvidó su nombre;Olvidó su infancia;Olvidó un crimen;Olvidó a una persona
+Olvidó un año entero;Olvidó su oficio;Olvidó cómo llegó;Olvidó una batalla;Olvidó una promesa
+Olvida mientras sucede;Recuerda solo olores;Recuerda en sueños;Reconoce lugares sin saber por qué;Inventa para tapar huecos
+Olvidó a su familia;Olvidó quién le hirió;Olvidó una contraseña;Olvidó un idioma;Recuerdo que vuelve a pedazos
+Pregunta quiénes son todos;Confía en quien le hizo daño;Encuentra su firma y no la reconoce;Se bloquea al ver un lugar;Inventa una respuesta para disimular
+Olvida la clave en el peor momento;Recuerda de golpe y se desploma;Revisa su propio diario;Repite un error que ya cometió;Usa una destreza que no sabía que tenía
+
+Fuga disociativa
+Despierta en otra ciudad;Adopta otro nombre;Empieza otra vida;Viaja sin saber por qué;Huye de una pérdida
+Huye de una deuda;Huye de una batalla;Vuelve a su pueblo natal;Camina durante días;Se embarca sin destino
+Consigue otro trabajo;Se une a otro grupo;No reconoce a los suyos;Lleva ropa ajena;Lleva dinero que no explica
+Tiene una segunda familia;Fuga de pocas horas;Fuga de meses;Fuga que se repite;Regresa sin recuerdos
+Se levanta y se va sin decir nada;Se presenta con otro nombre;Sube al primer transporte que pasa;Mira a su amigo como a un extraño;Tira sus documentos o insignias
+Camina hacia un sitio que no conoce;Despierta y pregunta dónde está;Acepta un empleo en plena misión;Huye de quien le reconoce;Conduce al grupo a un lugar de su pasado
+
+Despersonalización
+Se ve desde afuera;Siente que es un robot;No siente su cuerpo;Su voz suena ajena;Sus manos no parecen suyas
+No reconoce su reflejo;Siente que actúa un papel;Emociones apagadas;Cabeza llena de algodón;Recuerdos que parecen ajenos
+Siente que flota;Siente que se encoge;Duda de existir;No siente hambre ni frío;Siente que alguien lo maneja
+Aparece en el combate;Aparece ante la intimidad;Aparece por cansancio;Aparece al mirarse fijo;Vive a la espera de volver
+Se mira las manos sin reaccionar;Se pellizca para sentir algo;Habla de sí mismo en tercera persona;Actúa con frialdad ante lo terrible;Tarda en responder a su nombre
+Toca el espejo con desconfianza;No nota que está herido;Pide a alguien que le tome la mano;Obedece como un autómata;Mantiene la calma cuando todos entran en pánico
+
+Desrealización
+El mundo parece un decorado;Todo parece un sueño;La gente parece de cera;Los colores se apagan;Los sonidos llegan de lejos
+Todo parece plano;El tiempo se estira;El tiempo se acelera;Todo parece detrás de un vidrio;Lo familiar parece nuevo
+Lo nuevo parece ya vivido;Los objetos cambian de tamaño;Cree vivir en una simulación;Cree ser personaje de un cuento;Niebla permanente
+Duda de estar despierto;Las caras se ven borrosas;La ciudad parece vacía;La luz parece artificial;Espera que caiga el telón
+Toca las paredes para ver si son reales;Se ríe del peligro porque es un sueño;Pregunta si ya vivieron esto;Atraviesa la calle sin mirar;Le habla a un público imaginario
+Calcula mal una distancia;Pide que le despierten;Ignora una orden urgente;Se aferra a un objeto frío para volver;Nota un detalle falso en el entorno
+
+Trastorno de trance o posesión
+Se cree poseído por un demonio;Habla un ancestro;Habla un dios;Se mueve como animal;Entra en trance con tambores
+Entra en trance al rezar;Entra en trance ante el fuego;Voz grave y ajena;Escribe sin mirar;Baila sin parar
+Convulsiones rituales;Profetiza;Pierde la memoria del trance;Ojos en blanco;Insensible al dolor
+Se cree habitado por un muerto;Se cree habitado por un enemigo;Trance colectivo;Trance con luna llena;Trance ante una reliquia
+Habla con otra voz y da una orden;Cae al suelo entre temblores;Dibuja un símbolo desconocido;Se mueve en cuatro patas;Pronuncia una profecía
+Rechaza un símbolo sagrado;Camina sobre brasas sin inmutarse;Acusa a alguien en nombre de un muerto;Exige una ofrenda;Despierta exhausto y sin recuerdos
+
+Trastorno de conversión
+Ceguera repentina;Sordera repentina;Parálisis de las piernas;Brazo inmóvil;Pérdida de la voz
+Convulsiones sin epilepsia;Temblor intenso;Nudo en la garganta;Marcha inestable;Piel sin sensibilidad
+Visión doble;Desmayos;Mano que no se abre;Cuello torcido;Aparece antes de pelear
+Aparece tras una discusión;Desaparece al dormir;Desaparece al distraerse;Calma extraña ante el síntoma;Copia el síntoma de otro
+Cae porque sus piernas no responden;Anuncia que no ve nada;Pierde la voz al ir a confesar;Suelta el arma con la mano dormida;Convulsiona ante una mala noticia
+Se hace cargar por el grupo;Avanza a tientas y rompe algo;Se levanta a salvar a alguien sin pensarlo;Comenta su parálisis con total calma;Recupera el sentido al decir la verdad
+
+Trastorno de síntomas somáticos
+Dolor de cabeza constante;Dolor de espalda;Dolor de estómago;Dolor que cambia de sitio;Fatiga inexplicable
+Falta de aire;Palpitaciones;Mareos;Náuseas;Ardor en la piel
+Dolor en una vieja herida;Dolor con el mal clima;Dolor ante el estrés;Vive pendiente del síntoma;Se enoja si dudan de él
+Multiplica consultas;Deja de hacer lo que amaba;Teme que el dolor empeore;Necesita bastón sin lesión;Organiza su vida en torno al dolor
+Se dobla de dolor en plena negociación;Pide frenar la marcha;Discute con el sanador;Relata sus síntomas al enemigo;Gasta un remedio valioso
+Se niega a cargar peso;Se acuesta donde sea;Predice la tormenta por su rodilla;Se aparta del combate con las manos en el pecho;Aguanta el dolor y sigue por orgullo
+
+Trastorno facticio (síndrome de Munchausen)
+Finge fiebre;Finge una maldición;Finge un veneno;Finge ceguera;Finge ataques
+Inventa una historia clínica;Se provoca síntomas leves;Altera pruebas médicas;Viaja de médico en médico;Inventa una tragedia familiar
+Dice que otro está enfermo;Adora los hospitales;Conoce mucha medicina;Rechaza el alta;Se ofende si le descubren
+Exagera una herida real;Finge amnesia;Finge estar moribundo;Busca compasión;Cambia de ciudad al ser descubierto
+Se desploma cuando nadie le mira;Describe síntomas de manual;Cambia de pierna al cojear;Se niega a que le revisen;Interrumpe la curación de un herido real
+Se pone una venda falsa;Llora pidiendo compañía;Acusa al médico de incompetente;Usa su actuación para distraer a un guardia;Huye al ser descubierto
+
+Síndrome de Ganser
+Responde mal a lo obvio;Dice que dos más dos son cinco;Dice que el caballo tiene tres patas;Confunde la hora;Confunde colores
+Usa los objetos al revés;Olvida su edad;Confunde a las personas;Se comporta como niño;Nubla su conciencia
+Aparece en prisión;Aparece en un juicio;Aparece en un interrogatorio;Aparece tras un golpe;Aparece bajo amenaza
+Oye voces;Pierde sensibilidad;Se recupera de golpe;No recuerda lo dicho;Contesta casi bien
+Responde casi bien a una pregunta crucial;Intenta abrir la puerta con una cuchara;Dice que es de noche a pleno sol;Se pone el casco en el pie;Exaspera a quien le interroga
+Cuenta mal a los enemigos;Saluda al techo;Da una dirección equivocada;Vuelve en sí y pregunta qué pasó;Suelta una verdad disfrazada de disparate
+
+Trastorno paranoide de la personalidad
+Desconfía de los regalos;Guarda rencor eterno;Ve insultos ocultos;Duda de la lealtad del grupo;No comparte información
+Sospecha de su pareja;Contraataca enseguida;Pone a prueba a sus amigos;Lleva registro de ofensas;Teme que usen sus palabras en su contra
+Desconfía de los contratos;Se siente rodeado;Trabaja siempre solo;Desconfía de los halagos;Cree que se ríen de él
+Teme a los subordinados;Litiga por todo;Oculta sus heridas;Desconfía de los sanadores;Espera la traición
+Se niega a compartir una pista;Acusa a un aliado de robar;Rechaza un regalo valioso;Exige un contrato por escrito;Duerme con la espalda contra la pared
+Tiende una trampa para probar lealtades;Saca a relucir una ofensa vieja;Se marcha antes de ser traicionado;Miente sobre su destino;Descubre una cláusula engañosa
+
+Trastorno esquizoide de la personalidad
+Prefiere estar solo;Indiferente al elogio;Indiferente a la crítica;Frialdad emocional;Sin interés romántico
+Vive en su mundo interior;Prefiere las máquinas;Prefiere los animales;Evita las celebraciones;Habla lo mínimo
+No tiene amigos íntimos;Rostro inexpresivo;Trabajo solitario;Rechaza el contacto físico;No entiende el drama ajeno
+Vive en una torre o cabaña;Olvida a la gente;Disfruta pocas cosas;Se incomoda con el afecto;Observa sin intervenir
+Se va en medio de la conversación;Responde con frialdad a una tragedia;Acampa lejos del grupo;Ignora una petición de ayuda;Rechaza un abrazo
+Cumple la tarea sin decir nada;Se queda leyendo en plena fiesta;Dice la verdad sin ningún tacto;Resiste una manipulación emocional;Vigila solo toda la noche
+
+Trastorno esquizotípico de la personalidad
+Cree en presagios;Cree leer la mente;Ropa excéntrica;Habla metafórica;Siente presencias
+Supersticiones propias;Cree en conspiraciones;Afecto extraño;Ansiedad social con sospechas;Colecciona amuletos
+Conversa con objetos;Ve auras;Cree tener un sexto sentido;Rituales privados;Sonríe a destiempo
+Interpreta los sueños;Teme el mal de ojo;Se cree de otro mundo;Lee las líneas de la mano;Conoce leyendas olvidadas
+Se niega a actuar por un mal presagio;Lee el futuro a un desconocido;Traza un círculo protector;Contesta con un acertijo;Saluda a una presencia invisible
+Regala un amuleto extraño;Cambia de lugar por la mala energía;Acusa a alguien de echarle mal de ojo;Asusta a un testigo con su mirada;Recuerda una leyenda que resulta útil
+
+Trastorno antisocial de la personalidad
+Miente por deporte;Estafa;Falta de remordimiento;Encanto manipulador;Violencia fría
+Desprecia las leyes;Impulsividad;Usa a la gente;Irresponsable con el dinero;Crueldad
+Se aburre fácil;Culpa a la víctima;Usa alias;Traiciona por conveniencia;Disfruta del riesgo
+Abandona a los suyos;Finge emociones;Pelea por gusto;Se cree por encima de todos;Lealtad comprada
+Vende información al enemigo;Roba a un aliado;Amenaza con una sonrisa;Abandona a un herido;Culpa a otro de su error
+Seduce para conseguir algo;Rompe un trato apenas le conviene;Remata a un enemigo rendido;Miente con total naturalidad a la guardia;Ayuda solo si hay ganancia
+
+Trastorno límite de la personalidad
+Terror al abandono;Idealiza a alguien nuevo;Desprecia a quien amaba;Ira repentina;Vacío crónico
+Identidad cambiante;Impulsividad;Ánimo que cambia en horas;Relaciones intensas;Paranoia bajo estrés
+Disociación bajo estrés;Todo es blanco o negro;Celos de los amigos;Teme estar solo;Cambia de metas
+Cambia de estilo;Culpa intensa tras la ira;Pone a prueba el cariño;Conductas de riesgo;Entrega total
+Amenaza con irse para que le frenen;Jura lealtad eterna a quien acaba de conocer;Estalla porque llegaron tarde;Rompe un regalo y luego intenta arreglarlo;Se lanza al peligro por alguien
+Llama a su amigo traidor;Ruega que le perdonen;Cambia de bando por despecho;Se va dando un portazo y espera cerca;Pide un abrazo en el peor momento
+
+Trastorno histriónico de la personalidad
+Necesita ser el centro;Exagera sus emociones;Seducción constante;Ropa llamativa;Habla teatral
+Se cree íntimo de todos;Cambia de emoción rápido;Se deja influir;Dramatiza heridas leves;Se desmaya a conveniencia
+Inventa anécdotas;Llora en público;Celoso de la atención ajena;Odia el silencio;Busca aplausos
+Hace entradas triunfales;Imita a famosos;Exagera su pasado;Se enamora cada semana;Convierte todo en espectáculo
+Finge un desmayo;Interrumpe con una canción;Coquetea con quien le vigila;Llora a los gritos por un rasguño;Hace una entrada espectacular en pleno sigilo
+Exagera la historia y complica la coartada;Se atribuye la hazaña de otro;Hace una escena de celos;Distrae a toda la sala;Se ofende si no le aplauden
+
+Trastorno narcisista de la personalidad
+Exige admiración;Se cree único;Falta de empatía;Envidia;Arrogancia
+Fantasías de poder;Explota a los demás;Ira ante la crítica;Desprecia a los débiles;Presume de sus contactos
+Se cree con derecho a todo;Autoestima frágil;Nunca pide perdón;Reescribe los hechos;Compite con todos
+Colecciona trofeos;Solo trata con importantes;Se burla del error ajeno;Se cree irresistible;Generoso solo si lo miran
+Se adjudica la victoria;Humilla a un sirviente;Rechaza un plan porque no es suyo;Exige la mejor parte del botín;Se niega a retirarse por orgullo
+Estalla ante una crítica;Manda a otro a hacer lo sucio;Cuenta su hazaña en vez de escuchar;Cae ante un halago del enemigo;Brilla porque hay público
+
+Trastorno evitativo de la personalidad
+Se siente inferior;Teme el rechazo;Evita los riesgos;Rechaza ascensos;Se cree torpe
+Se cree poco atractivo;Anhela tener amigos;Se retira ante una crítica;Vive de fantasías;Solo habla si está seguro
+Evita la intimidad;Teme la burla;Se disculpa por existir;Rechaza invitaciones;Se esconde en el trabajo
+Interpreta silencios como rechazo;No muestra su talento;Evita competir;Huye de los elogios;Prefiere no saber
+Se calla una idea que era correcta;Rechaza el liderazgo;Se va antes de que le echen;Se queda en la puerta sin entrar;Le atribuye su mérito a otro
+Falta a la cita;Se disculpa sin motivo;Observa de lejos y no se acerca;Deja una nota en vez de hablar;Se anima y sorprende a todos
+
+Trastorno dependiente de la personalidad
+No decide solo;Necesita un líder;Teme discrepar;Tolera maltratos;Miedo a cuidarse solo
+Busca aprobación;Salta de una relación a otra;Se ofrece a lo desagradable;Se siente inútil;Pega su vida a otro
+Copia los gustos ajenos;Delega el dinero;Pide permiso para todo;Teme la soledad;Obedece a quien grita más
+Idealiza a su protector;No inicia proyectos;Se culpa para agradar;Imita al líder;Sigue a un mal guía
+Espera una orden y pierde el turno;Obedece al primero que le habla con firmeza;Pregunta tres veces si está bien;Acepta culpas ajenas;Se niega a separarse del grupo
+Le da la razón a dos personas opuestas;Entrega su parte para agradar;Sigue a su líder a una trampa;Llora cuando le dejan al mando;Hace lo imposible por quien le cuida
+
+Trastorno obsesivo-compulsivo de la personalidad
+Perfeccionismo;Adicto al trabajo;Rigidez moral;No delega;Tacaño
+Obsesión con las listas;Obsesión con las reglas;Terco;No tira nada;Pierde el objetivo por los detalles
+Horarios estrictos;Critica el método ajeno;Desprecia el ocio;Todo por escrito;Odia los imprevistos
+Corrige el habla ajena;Mide y pesa todo;Etiqueta sus cosas;Protocolo ante todo;Rehace el trabajo de otros
+Rehace el plan por un detalle mínimo;Se niega a romper una regla;Corrige al rey en público;Anota todo en vez de actuar;Vuelve a hacer el trabajo de otro
+Discute por una moneda;Exige turnos exactos de guardia;Se bloquea ante un imprevisto;Denuncia a un compañero por una falta;Nota el error que nadie vio
+
+Trastorno explosivo intermitente
+Estalla por una broma;Estalla por una demora;Estalla al perder;Estalla ante un desaire;Estalla por el ruido
+Rompe objetos;Grita sin control;Golpea paredes;Amenaza;Ira al ser tocado
+Ira ante la injusticia;Ira contra sí mismo;Tensión previa;Alivio y vergüenza después;Ira al volante o montado
+Ira ante las órdenes;Ira por hambre;Ira por celos;Ira contra las máquinas;Ve todo rojo
+Vuelca la mesa;Golpea al que tiene más cerca;Rompe su propia arma;Insulta a quien iba a ayudar;Da un puñetazo a la pared y se lastima
+Carga contra el enemigo sin defenderse;Rompe el objeto que buscaban;Sale para no golpear a nadie;Pide perdón entre lágrimas;Asusta tanto que el rival retrocede
+
+Piromanía
+Fascinación por las llamas;Quema papeles;Quema edificios abandonados;Quema muñecos;Quema para aliviar tensión
+Colecciona encendedores o yesca;Admira los incendios ajenos;Provoca falsas alarmas;Quema recuerdos;Quema lo prohibido
+Juega con velas;Experimenta con combustibles;Se acerca demasiado al fuego;Sueña con ciudades en llamas;Se ofrece a apagar fuegos
+Adora el olor a humo;Guarda cenizas;Fuegos artificiales;Cree que el fuego purifica;Habla con las llamas
+Prende la cortina de la sala;Se queda mirando el fuego y no huye;Quema una prueba;Alimenta la fogata hasta que se descontrola;Provoca un incendio como distracción
+Enciende y apaga una llama sin parar;Vuelve al lugar para ver las cenizas;Se quema la mano por acercarla;Roba aceite o pólvora;Confiesa que fue él
+
+Cleptomanía
+Roba cubiertos;Roba botones;Roba a sus amigos;Roba en templos;Roba comida sin hambre
+Roba cartas;Roba llaves;Roba algo y lo devuelve;Roba joyas falsas;Roba al anfitrión
+Siente tensión antes;Siente euforia al robar;Siente culpa después;Esconde el botín;Olvida lo que robó
+Roba siempre el mismo objeto;Roba a los guardias;Roba a los muertos;Roba juguetes;Regala lo robado
+Se guarda algo durante la audiencia;Mete la mano en el bolsillo equivocado;Devuelve lo robado y es descubierto;Esconde el objeto en la bolsa de un aliado;Toma la reliquia y activa la trampa
+Niega todo con el objeto en la mano;Compra algo para compensar;Se pone guantes para resistir;Deja una moneda en su lugar;Resulta que robó justo la llave necesaria
+
+Ludopatía
+Dados;Cartas;Carreras;Peleas;Apuestas absurdas
+Persigue las pérdidas;Miente sobre las deudas;Empeña sus cosas;Pide préstamos;Cree en su racha
+Supersticiones de jugador;Apuesta lo ajeno;Juega para olvidar;Se irrita si no juega;Huye de acreedores
+Apuesta su vida;Aumenta la apuesta siempre;Ve probabilidades en todo;Hace trampa;Promete dejarlo mañana
+Apuesta el arma del grupo;Decide el plan con una moneda;Se queda en la mesa mientras le esperan;Reta al enemigo a una partida;Dobla la apuesta tras perder
+Empeña un objeto clave;Le pide dinero a un desconocido;Hace trampa y le descubren;Apuesta a que un aliado fracasa;Gana una fortuna y la vuelve a jugar
+
+Trastorno negativista desafiante
+Discute toda orden;Molesta a propósito;Culpa a otros;Rencoroso;Pierde la calma
+Hace lo contrario;Desafía a los mayores;Se ofende rápido;Rompe normas menores;Sabotaje pasivo
+Se burla de la autoridad;Exige explicaciones;Se niega por principio;Provoca a los guardias;Venganzas pequeñas
+Finge no oír;Obedece mal a propósito;Interrumpe ceremonias;Niega lo evidente;Solo obedece a una persona
+Hace justo lo que le prohibieron;Contesta al juez con insolencia;Se cruza de brazos y no se mueve;Culpa al compañero de al lado;Obedece tan mal que lo arruina
+Provoca al guardia hasta que le arrestan;Imita al líder para burlarse;Abandona el puesto por orgullo;Devuelve una ofensa pequeña;Se rebela contra el villano cuando nadie se atreve
+
+Trastorno de conducta
+Peleas constantes;Vandalismo;Robos;Fugas de casa;Intimidación
+Crueldad con los débiles;Miente para obtener favores;Falta a sus deberes;Usa armas;Invade casas
+Lidera una pandilla;Incendia por venganza;Desafía toques de queda;No teme al castigo;Culpa al ambiente
+Extorsión;Rompe por aburrimiento;Provoca a los fuertes;Falta de culpa;Lealtad solo a su banda
+Rompe una ventana porque sí;Amenaza a un comerciante;Se escapa por la noche;Entra en una casa ajena;Provoca una pelea en la taberna
+Le quita algo a alguien más débil;Miente sobre dónde estuvo;Pinta o raya un monumento;Llama a su pandilla;Defiende a un amigo a golpes
+
+Trastorno por consumo de alcohol
+Bebe al despertar;Bebe a escondidas;Bebe para dormir;Bebe para olvidar;Bebe para pelear
+Lagunas de memoria;Temblor matinal;Agresivo al beber;Llorón al beber;Demasiado sincero al beber
+Promete dejarlo;Recaída tras meses;Gasta todo en bebida;Esconde botellas;Tolerancia enorme
+Pierde el trabajo;Náuseas matinales;Bebe solo;Bebe cualquier cosa;Lucha por seguir sobrio
+Bebe antes de la reunión clave;Revela un secreto en la taberna;Llega tambaleándose a la guardia;Cambia un objeto útil por una botella;Se pelea con el tabernero
+Olvida lo que prometió anoche;Se queda dormido en el lugar;Derrama la botella y se aleja;Le tiembla el pulso al disparar;Pide a un amigo que le vigile
+
+Trastorno por consumo de opioides
+Dependencia tras una herida;Dependencia por dolor crónico;Uso para dormir;Uso para no sentir;Abstinencia con sudores
+Abstinencia con dolores;Somnolencia;Miente sobre el uso;Roba medicinas;Deudas con traficantes
+Tolerancia creciente;Aislamiento;Recaída;Culpa;Descuido personal
+Ansia al ver medicina;Finge dolor;Vende sus bienes;Pulso débil;Intenta dejarlo
+Roba la medicina del botiquín;Se queda dormido en la guardia;Finge un dolor para conseguir dosis;Hace un trato con un traficante;Tiembla y no puede sostener el arma
+Entrega su reserva a un amigo;Vende un objeto del grupo;Ignora una alarma;Se irrita con quien pregunta;Rechaza la dosis pese al sufrimiento
+
+Trastorno por consumo de estimulantes
+Días sin dormir;Euforia;Paranoia;Bajón depresivo;Habla acelerada
+Sin apetito;Movimientos nerviosos;Agresividad;Desarma objetos;Trabaja sin parar
+Ve sombras;Ansia intensa;Temeridad;Rechina los dientes;Gasta todo
+Corazón acelerado;Irritabilidad;Siente insectos;Miente;Agotamiento total
+Desarma un aparato y no lo rearma;Hace guardia tres noches seguidas;Ataca primero por paranoia;Habla sin parar en pleno sigilo;Se desploma en mal momento
+Vende algo ajeno por una dosis;Corre más rápido que nadie y se agota;Ve enemigos donde no los hay;Se enfada por una pregunta;Pide que le encierren hasta que pase
+
+Delirium tremens
+Ve insectos;Ve ratas;Ve serpientes;Oye música;Oye amenazas
+Temblor violento;Fiebre;Sudoración;No sabe dónde está;Convulsiones
+Terror nocturno;Agitación;Confunde personas;Se cree en su trabajo;Manotea el aire
+Insomnio total;Corazón desbocado;Ve gente pequeña;Siente que el suelo se mueve;Ratos de lucidez
+Aplasta insectos invisibles;Intenta salir por la ventana;Sirve bebidas imaginarias;Forcejea con quien le sujeta;Grita que apaguen esa música
+Se quita la ropa por el calor;Convulsiona y necesita ayuda;Confunde al sanador con un verdugo;Se esconde de las ratas;Suplica un trago
+
+Psicosis inducida por sustancias
+Por hongos;Por una poción fallida;Por gases tóxicos;Por hierbas rituales;Por una medicina mal dosificada
+Por veneno de criatura;Por incienso;Por alcohol adulterado;Ve colores vivos;Ve rostros en las paredes
+Oye la voz de las plantas;Cree volar;Cree derretirse;Persecución;Terror sin nombre
+Risa incontenible;Cree entender el universo;El tiempo se detiene;Regreso repentino del efecto;Dura más de lo esperado
+Intenta volar desde una silla;Habla con un árbol;Se ríe en pleno funeral;Se esconde de una cara en la pared;Abraza el suelo para no caerse
+Revela el sentido del universo;Lame o prueba algo extraño;Ataca a un monstruo que es un perchero;Se queda mirando su mano;Dibuja un mapa que resulta tener sentido
+
+Anorexia nerviosa
+Miedo a engordar;Se ve distinta a como es;Reglas rígidas al comer;Esconde comida;Ejercicio excesivo
+Siempre tiene frío;Debilidad;Mareos;Evita comer en público;Irritable en las comidas
+Cocina para otros;Usa ropa holgada;Perfeccionismo;Orgullo por el control;Niega el problema
+Aislamiento;Obsesión con el espejo;Culpa tras comer;Se compara;Desea recuperarse
+Dice que ya comió;Se marea al ponerse de pie;Le da su plato a otra persona;Se va de la mesa enojada;Se abriga aunque haga calor
+Se queda sin fuerzas en plena huida;Discute con quien se preocupa;Cocina un banquete y no lo prueba;Acepta comer si alguien le acompaña;Cuenta por fin lo que le pasa
+
+Bulimia nerviosa
+Atracones secretos;Culpa intensa;Conductas compensatorias;Vergüenza;Ánimo cambiante
+Come a escondidas;Obsesión con el cuerpo;Promesas de control;Recaída por estrés;Recaída por soledad
+Impulsividad;Desaparece tras comer;Esconde envoltorios;Dolor de garganta;Autocrítica feroz
+Apariencia de control;Gasta en comida;Teme ser descubierta;Ciclos de restricción;Busca ayuda
+Desaparece después del banquete;Vacía las provisiones de noche;Miente sobre la comida que falta;Rompe a llorar ante una pregunta;Compra comida en secreto
+Culpa a un animal del robo;Se niega a ir a una cena;Cambia de tema con brusquedad;Se encierra y no contesta;Le confía su secreto a un compañero
+
+Trastorno por atracón
+Come sin hambre;Come muy rápido;Come a solas;Come por tristeza;Come por ira
+Come por aburrimiento;Come tras el combate;Come por miedo a la escasez;Pierde el control;Vergüenza posterior
+Esconde comida;Se levanta de noche a comer;Sueña con banquetes;Malestar físico;Culpa
+Promesas rotas;Come lo de otros;Come lo que sea;Alivio breve;Evita que le vean comer
+Se come las raciones de tres días;Se detiene ante una cocina;Come algo sospechoso sin revisar;Se siente mal y pierde el turno;Se levanta de noche y hace ruido
+Acepta un soborno en comida;Esconde pan entre las armas;Discute por la última porción;Repone lo que comió antes de que lo noten;Descubre el veneno por probar primero
+
+Pica
+Come tierra;Come papel;Come tiza;Come hielo;Come pelo
+Mastica metal;Come ceniza;Come jabón;Mastica tela;Come pintura
+Come piedritas;Come cera;Chupa monedas;Come hojas;Come hilo
+Mastica cuero;Lo hace por nervios;Lo hace a escondidas;Lo hace desde niño;Siente antojo de algo único
+Se come el mapa;Se traga una prueba;Mastica la correa de su equipo;Muerde una moneda ajena;Se atraganta y necesita ayuda
+Raspa la pared y prueba el polvo;Se come una vela del altar;Chupa una llave;Escupe algo y revela una pista;Se traga el mensaje antes de que lo lea el enemigo
+
+Insomnio crónico
+No logra dormirse;Se despierta a cada rato;Se despierta de madrugada;Miedo a no dormir;Mente acelerada
+Agotamiento diurno;Irritabilidad;Olvidos;Microsueños;Visión borrosa
+Oye cada ruido;Repasa errores del día;Depende de infusiones;Duerme solo de día;Duerme solo acompañado
+Camina de noche;Trabaja de noche;Ve cosas por cansancio;Reflejos lentos;Envidia a quien duerme
+Se queda dormido de pie;Patrulla mientras todos duermen;Responde mal por agotamiento;Olvida cerrar la puerta;Toma demasiado somnífero y no despierta a tiempo
+Despierta a otro para charlar;Falla un tiro fácil;Confunde un sueño con la realidad;Descubre al intruso nocturno;Se equivoca de camino
+
+Narcolepsia
+Sueño repentino;Pierde fuerza al reír;Pierde fuerza al enojarse;Pierde fuerza al asustarse;Sueña despierto
+Parálisis al despertar;Se duerme al hablar;Se duerme al comer;Se duerme al montar;Conducta automática
+Sueño nocturno roto;Visiones al dormirse;Necesita siestas;Se duerme en el combate;Se duerme en la guardia
+Olvida lo último que hizo;Se duerme con el calor;Se duerme con la monotonía;Teme emocionarse;Sueños muy vívidos
+Se duerme a mitad de una frase;Cae al suelo al reírse;Sigue escribiendo garabatos dormido;Suelta las riendas;Se desploma ante el enemigo
+Toma por real algo que soñó;Pide una siesta en plena misión;Se duerme sobre la palanca;Le creen muerto y le dejan;Despierta justo a tiempo
+
+Sonambulismo
+Camina dormido;Cocina dormido;Habla dormido;Se viste dormido;Sale de casa dormido
+Come dormido;Pelea dormido;Trepa dormido;Ordena objetos;Busca algo
+Repite su oficio;Vuelve siempre al mismo sitio;Abre cerraduras;Mueve muebles;Contesta preguntas
+Se pone agresivo si le despiertan;Escribe dormido;Llora dormido;Baila dormido;No recuerda nada
+Abre la puerta principal y la deja abierta;Camina por el borde del tejado;Confiesa un secreto dormido;Se lleva el arma de otro;Aparece en la tienda enemiga
+Golpea a quien le despierta;Esconde el botín y no recuerda dónde;Dibuja algo que vio en sueños;Tropieza con la fogata;Guía al grupo a una puerta oculta
+
+Terrores nocturnos
+Grita dormido;Ojos abiertos sin ver;Se sienta de golpe;Pelea con el aire;Sudor frío
+No reconoce a nadie;Corre dormido;Llora sin despertar;Respiración agitada;No se le puede consolar
+No recuerda nada;Ocurre a la misma hora;Ocurre tras el combate;Ocurre con fiebre;Ocurre en lugares nuevos
+Habla de una sombra;Golpea la cama;Contagia el miedo;Teme dormirse;Despierta a todos
+Grita y revela el campamento;Golpea a quien duerme al lado;Corre hacia el bosque;Agarra un cuchillo dormido;Señala un rincón vacío
+Derriba la tienda;Suplica a alguien que no está;Se vuelve a dormir como si nada;Avisa a gritos justo antes de un ataque real;Pide dormir atado
+
+Trastorno de pesadillas
+Lo persiguen;Cae al vacío;Muere un ser querido;Está desnudo en público;Se le caen los dientes
+Repite un trauma;Lo entierran vivo;Se ahoga;Un monstruo sin cara;Un pasillo sin fin
+Pierde la voz;Traiciona a sus amigos;El fin del mundo;Vuelve a su infancia;Se ve a sí mismo muerto
+Sueña dentro de otro sueño;Ve a su verdugo;Una puerta que no debe abrir;Un niño que llora;Un sueño que parece profecía
+Se niega a volver a dormir;Cuenta su sueño y asusta al grupo;Evita a quien vio en el sueño;Se despierta y ataca la almohada;Dibuja al monstruo
+Consulta a un intérprete de sueños;Se equivoca por falta de descanso;Pide dormir junto a alguien;Cambia el plan por lo que soñó;Reconoce un lugar que ya había soñado
+
+Parálisis del sueño
+Despierta sin poder moverse;Una figura en el cuarto;Un peso en el pecho;Una mujer anciana a su lado;Un hombre con sombrero
+Oye pasos;Oye susurros;No puede gritar;Siente que le arrastran;Siente una mano fría
+Cree que muere;Cree que es un demonio;Ve luces;Siente que sale del cuerpo;Zumbido intenso
+Ocurre boca arriba;Ocurre por cansancio;Ocurre varias veces por noche;Teme acostarse;Ve a un familiar muerto
+Ve entrar al ladrón y no puede moverse;Intenta gritar y solo susurra;Despierta y registra toda la habitación;Jura que algo se sentó en su pecho;Pide un exorcismo
+Duerme sentado contra la pared;Interroga a todos sobre la figura;Rodea la cama con sal;Tarda en levantarse ante la alarma;Descubre que esta vez la figura era real
+
+Trastorno por déficit de atención e hiperactividad (TDAH)
+Se distrae con todo;Olvida lo que iba a hacer;Pierde objetos;Interrumpe;No para quieto
+Impulsividad;Hiperfoco;Llega tarde;Empieza y no termina;Se aburre rápido
+Habla demasiado;No espera su turno;Sueña despierto;Desorden total;Olvida instrucciones
+Frustración rápida;Busca novedades;Toca todo;Mal cálculo del tiempo;Ideas brillantes sueltas
+Toca la palanca que no debía;Se olvida del arma en la posada;Interrumpe al villano en su discurso;Se va detrás de algo brillante;Actúa antes de oír el final del plan
+Se concentra tanto que no oye la alarma;Pierde la llave;Tamborilea y delata su escondite;Cambia de tema en plena negociación;Encuentra una solución que nadie pensó
+
+Síndrome de Tourette
+Parpadeo intenso;Sacudida de cabeza;Encoge los hombros;Carraspeo;Silbidos
+Repite sonidos;Repite palabras ajenas;Insultos involuntarios;Gestos involuntarios;Salta o gira
+Toca objetos;Muecas;Olfatea;Empeora con nervios;Mejora al concentrarse
+Contiene el tic y luego estalla;Chasquea la lengua;Golpea la mesa;Tic nuevo;Sensación previa al tic
+Suelta un ruido en pleno sigilo;Insulta sin querer a un noble;Mueve el brazo al apuntar;Contiene el tic hasta salir de la sala;Explica su condición con calma
+Repite la última palabra del guardia;Tira una copa por una sacudida;Se concentra y actúa con total precisión;Se enoja con quien le imita;Pide una pausa para descargar los tics
+
+Delirium (síndrome confusional agudo)
+Por fiebre;Por infección;Por deshidratación;Por un golpe;Por falta de sueño
+Por veneno;Tras una cirugía;Por insolación;Por frío extremo;No sabe qué día es
+No sabe dónde está;Confunde rostros;Ve cosas en el techo;Empeora de noche;Agitación
+Somnolencia;Habla enredada;Se arranca vendajes;Cree estar en su casa;Lucidez a ratos
+Intenta levantarse estando herido;Se arranca el vendaje;Llama madre a un soldado;Da órdenes de una guerra pasada;Pide agua y luego la tira
+Quiere irse a casa ahora mismo;Forcejea con el sanador;Se duerme en medio de la respuesta;Habla con el techo;Tiene un minuto lúcido y da un dato clave
+
+Enfermedad de Alzheimer
+Olvida lo reciente;Repite preguntas;Se pierde en su barrio;Olvida nombres;Confunde a su familia
+Pierde objetos;Acusa de robo;Vive en el pasado;Olvida palabras;Se agita al atardecer
+No reconoce su casa;Olvida cómo vestirse;Apatía;Espera a alguien muerto;Confunde el dinero
+Deja el fuego encendido;Miedo repentino;Recuerda canciones viejas;Reconoce por la voz;Momento de claridad
+Cuenta la misma historia otra vez;Sale a buscar una casa que ya no existe;Acusa a alguien de robarle lo que guardó;Llama a un joven por el nombre de su hermano;Olvida la misión a mitad de camino
+Deja la olla al fuego;Se asusta de su propio reflejo;Canta una canción antigua completa;Paga dos veces lo mismo;Recuerda de pronto un secreto muy viejo
+
+Demencia frontotemporal
+Pierde el tacto social;Desinhibición;Apatía;Falta de empatía;Come sin control
+Repite conductas;Bromas inapropiadas;Pierde el lenguaje;Gasta sin pensar;Descuido personal
+Cambia de personalidad;Juicio pobre;Colecciona cosas;Toca a desconocidos;No nota su cambio
+Rigidez de rutinas;Pierde el significado de palabras;Ríe ante una desgracia;Roba sin ocultarse;Cambia de creencias
+Se ríe en un entierro;Come del plato del rey;Dice en voz alta lo que todos callan;Se lleva algo a la vista de todos;Se desviste por calor
+Regala dinero a un estafador;Repite la misma palabra;Ignora a un amigo que llora;Camina siempre por el mismo circuito;Insulta al anfitrión sin darse cuenta
+
+Síndrome de Korsakoff
+No forma recuerdos nuevos;Inventa recuerdos;Olvida a quien acaba de conocer;Cree que es otro año;No nota que olvida
+Marcha torpe;Apatía;Repite relatos;Confunde el orden de los hechos;Recuerda bien la infancia
+Mezcla sueños y hechos;Mezcla libros y vida;Se presenta muchas veces;Confusión de lugares;Visión doble
+Inventa excusas creíbles;Secuela del alcohol;Secuela del hambre;Se irrita al ser corregido;Vive en un presente eterno
+Se presenta de nuevo a la misma persona;Inventa con total seguridad lo que hizo ayer;Olvida que hay un enemigo detrás;Da una coartada falsa sin mentir;Pregunta por qué lleva un arma
+Lee sus notas y no las cree;Jura conocer a un extraño;Repite la pregunta ya respondida;Tropieza al girar;Relata con detalle algo real de su juventud
+
+Licantropía clínica
+Se cree lobo;Se cree perro;Se cree gato;Se cree ave;Se cree serpiente
+Se cree caballo;Se cree oso;Se cree rana;Se cree insecto;Se cree murciélago
+Siente que le crece pelo;Siente que le crecen garras;Aúlla;Gruñe;Teme la luna llena
+Rechaza la comida cocida;Duerme en el suelo;Cree que se transforma de noche;Cree que contagió a otro;Teme dañar a los suyos
+Gruñe y muestra los dientes;Corre en cuatro patas;Aúlla y revela la posición;Pide que le encadenen;Muerde a quien le sujeta
+Olfatea a un desconocido;Come carne cruda;Se arranca la ropa y huye al bosque;Se mira las manos buscando garras;Espanta a los animales del lugar
+
+Síndrome de Alicia en el País de las Maravillas
+Se siente gigante;Se siente diminuto;Sus manos crecen;Su cabeza se agranda;Los objetos se achican
+Los objetos se agrandan;Todo se aleja;Todo se acerca;El tiempo se acelera;El tiempo se frena
+Las líneas se curvan;Los rostros se deforman;El suelo parece blando;Los sonidos se amplifican;Aparece con migraña
+Aparece con fiebre;Aparece al dormirse;Siente que flota;Se siente partido en dos;Los colores cambian
+Se agacha para pasar por una puerta enorme;Intenta tomar algo que está lejos;Esquiva un golpe que aún no llega;Pisa con cuidado para no aplastar a nadie;Falla un salto por medir mal
+Cierra los ojos y se guía por el tacto;Huye de un insecto que ve gigante;Pide que hablen más despacio;Se sienta hasta que todo vuelve a su tamaño;Se cree gigante y desafía a un gigante
+
+Síndrome de Estocolmo
+Defiende a su captor;Siente gratitud por no morir;Rechaza a los rescatadores;Adopta las ideas del captor;Se enamora del captor
+Justifica el maltrato;Teme la libertad;Extraña el encierro;Miente por el captor;Desconfía de la guardia
+Se cree cómplice;Protege su paradero;Busca su aprobación;Copia sus gestos;Se siente elegido
+Culpa a su familia;Defiende a un tirano;Defiende a una secta;Duda de sus recuerdos;Quiere volver
+Avisa al captor del rescate;Se interpone entre el captor y el golpe;Se niega a declarar;Vuelve a su celda por voluntad propia;Lleva un mensaje al enemigo
+Libera al prisionero durante la noche;Miente sobre lo que vivió;Ataca a su rescatador;Convence al captor de rendirse;Rompe el vínculo y revela su escondite</script>
+<script>{
+const $=i=>document.getElementById(i),R=n=>1+Math.floor(Math.random()*n);
+const D=$('d').textContent.replace(/\r/g,'').trim().split(/\n\s*\n/).map(b=>{const l=b.trim().split('\n');return{n:l[0],v:l.slice(1,5).join(';').split(';'),a:l.slice(5).join(';').split(';')}});
+const nz=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const li=(x,k)=>x.map((t,i)=>`<li${i+1===k?' class="on"':''}>${t}</li>`).join('');
+const grid=m=>`<div class="i">${m.map(i=>`<button data-n="${i+1}"><b>${i+1}</b>${D[i].n}</button>`).join('')}</div>`;
+let cur=-1;
+const card=(i,b,c)=>{cur=i;const d=D[i];$('o').innerHTML=`<h1>${i+1}. ${d.n}</h1><button data-roll>Tirar d20 y d10</button>`+(b?`<div id="s"><p><b>d20: ${b}.</b> ${d.v[b-1]}</p><p><b>d10: ${c}.</b> ${d.a[c-1]}</p></div>`:'')+`<div class="g"><section><h2>d20: derivación</h2><ol>${li(d.v,b)}</ol></section><section><h2>d10: acción</h2><ol>${li(d.a,c)}</ol></section></div>`};
+const find=()=>{const q=nz($('q').value.trim()),all=D.map((_,i)=>i);cur=-1;
+if(!q)return $('o').innerHTML=grid(all);
+if(/^\d+$/.test(q)){const n=/^00+$/.test(q)?100:+q;return D[n-1]?card(n-1):$('o').innerHTML='<p>Escribe un número del 1 al 100.</p>'}
+const m=all.filter(i=>nz(D[i].n).includes(q));m.length===1?card(m[0]):$('o').innerHTML=m.length?grid(m):'<p>Ningún trastorno coincide con esa búsqueda.</p>'};
+$('q').oninput=find;
+$('q').onkeydown=e=>{if(e.key==='Enter')$('q').blur()};
+$('x').onclick=()=>{$('q').value='';find();scrollTo(0,0);$('q').focus()};
+$('t').onclick=()=>{const n=R(100);$('q').value=n;card(n-1,R(20),R(10));scrollTo(0,0)};
+$('o').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('roll' in b.dataset)card(cur,R(20),R(10));else{$('q').value=b.dataset.n;find()}scrollTo(0,0)};
+let name=false;$('m').onclick=()=>{name=!name;$('q').inputMode=name?'text':'numeric';$('q').placeholder=name?'Ej.: fobia':'1 a 100';$('lb').textContent=name?'Nombre del trastorno':'Número del d100';$('m').textContent=name?'Buscar por número':'Buscar por nombre';$('q').value='';find();scrollTo(0,0);$('q').focus()};
+find();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}</script></body></html>
