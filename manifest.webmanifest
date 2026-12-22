@@ -1,0 +1,17 @@
+{
+  "name": "Trastornos para rol",
+  "short_name": "Trastornos",
+  "description": "Tablas d100, d20 y d10 de trastornos para juegos de rol.",
+  "lang": "es",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1c4a51",
+  "theme_color": "#1c4a51",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
